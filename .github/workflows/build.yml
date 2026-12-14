@@ -1,0 +1,61 @@
+name: Build Android APK and Windows ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK (installable)
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Prepare downloads
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/RDB-Search-Android.apk
+          zip -r dist/RDB-Search-Windows.zip RDBSearch.cs RDBSearch.ico app.manifest START-HERE-Double-Click.bat Uninstall.bat README.md README-Bangla.txt SECURITY-Bangla.txt SHA256.txt LICENSE NOTICE
+          ls -lh dist
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: RDB-Search-downloads
+          path: dist/*
+
+      - name: Publish release with one-click downloads
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: RDB Search v1.0 - free download
+          body: |
+            Free instant file search by RDB.BD. No administrator permission, no install on Windows.
+
+            - **Windows:** download `RDB-Search-Windows.zip`, unzip, double-click `START-HERE-Double-Click.bat`.
+            - **Android:** download `RDB-Search-Android.apk` and install it (allow install from your browser/files app if Android asks).
+
+            Support our non-profit work: https://rdb-bd.github.io/donate/
+            Licensed under Apache 2.0 - credit to RDB.BD must be kept.
+          files: dist/*
