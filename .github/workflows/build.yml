@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'android/**'
+      - 'RDBSearch.cs'
       - '.github/workflows/build.yml'
 
 permissions:
