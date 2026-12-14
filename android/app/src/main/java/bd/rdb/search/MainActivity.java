@@ -36,6 +36,7 @@ public class MainActivity extends Activity {
     private static final int REQ_PERMS = 1;
     private final List<String> names = new ArrayList<>();
     private final List<String> paths = new ArrayList<>();
+    private final List<Uri> uris = new ArrayList<>();
     private ArrayAdapter<String> adapter;
     private TextView status;
 
@@ -108,12 +109,15 @@ public class MainActivity extends Activity {
         list.setAdapter(adapter);
         list.setOnItemClickListener((parent, view, pos, id) -> {
             try {
+                Uri uri = uris.get(pos);
+                String mime = getContentResolver().getType(uri);
                 Intent open = new Intent(Intent.ACTION_VIEW);
-                open.setDataAndType(Uri.parse("file://" + paths.get(pos)), "*/*");
+                open.setDataAndType(uri, mime != null ? mime : "*/*");
                 open.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 startActivity(Intent.createChooser(open, "Open with"));
             } catch (Exception e) {
-                Toast.makeText(this, paths.get(pos), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "No app found to open this file",
+                        Toast.LENGTH_LONG).show();
             }
         });
         root.addView(list, new LinearLayout.LayoutParams(
@@ -168,8 +172,10 @@ public class MainActivity extends Activity {
     private void runSearch(String query) {
         names.clear();
         paths.clear();
+        uris.clear();
         Uri uri = MediaStore.Files.getContentUri("external");
         String[] projection = {
+                MediaStore.Files.FileColumns._ID,
                 MediaStore.Files.FileColumns.DISPLAY_NAME,
                 MediaStore.Files.FileColumns.DATA};
         String selection = null;
@@ -182,14 +188,17 @@ public class MainActivity extends Activity {
                 selection, args,
                 MediaStore.Files.FileColumns.DATE_MODIFIED + " DESC")) {
             if (c != null) {
-                int nameCol = c.getColumnIndexOrThrow(projection[0]);
-                int dataCol = c.getColumnIndexOrThrow(projection[1]);
+                int idCol = c.getColumnIndexOrThrow(projection[0]);
+                int nameCol = c.getColumnIndexOrThrow(projection[1]);
+                int dataCol = c.getColumnIndexOrThrow(projection[2]);
                 while (c.moveToNext() && names.size() < 500) {
                     String name = c.getString(nameCol);
                     String path = c.getString(dataCol);
                     if (name != null && path != null) {
                         names.add(name);
                         paths.add(path);
+                        uris.add(Uri.withAppendedPath(uri,
+                                String.valueOf(c.getLong(idCol))));
                     }
                 }
             }
