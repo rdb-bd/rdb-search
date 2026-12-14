@@ -906,6 +906,16 @@ namespace RDBSearch
             donationBtn.Width = 118;
             donationBtn.Height = 40;
             donationBtn.Cursor = Cursors.Hand;
+            donationBtn.MouseEnter += delegate
+            {
+                donationBtn.BackColor = Color.FromArgb(11, 93, 59);
+                donationBtn.ForeColor = Color.White;
+            };
+            donationBtn.MouseLeave += delegate
+            {
+                donationBtn.BackColor = Paper;
+                donationBtn.ForeColor = Color.FromArgb(11, 93, 59);
+            };
             donationBtn.Click += delegate
             {
                 try
