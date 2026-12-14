@@ -16,6 +16,13 @@ RDB Search is a free, open-source file search tool by [RDB.BD](https://github.co
 - **Windows:** download `RDB-Search-Windows.zip`, unzip it anywhere, double-click `START-HERE-Double-Click.bat`. The app builds itself in a few seconds with the C# compiler already inside Windows, then opens. From then on, just run `RDBSearch.exe`.
 - **Android:** download `RDB-Search-Android.apk` and install it. If Android asks, allow installing from your browser or files app. The APK is built automatically from the open source in the `android/` folder by GitHub Actions.
 
+### If Windows SmartScreen or Play Protect warns you
+
+RDB Search is free open-source software without a paid code-signing certificate, so Windows SmartScreen may say "Windows protected your PC" and Android Play Protect may warn about an unknown app. This is expected for new unsigned software and does not mean the app is harmful — the full source code is here for anyone to inspect, and the Windows version builds on your own PC from that source.
+
+- **Windows:** click **More info**, then **Run anyway**.
+- **Android:** tap **More details**, then **Install anyway**.
+
 No admin permission. No install. Nothing is downloaded. Windows 10 or 11.
 
 ## Features
