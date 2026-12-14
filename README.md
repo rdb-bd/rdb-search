@@ -1,6 +1,8 @@
 # RDB Search
 
-[![Donation](https://img.shields.io/badge/Donation-Support%20RDB.BD-0b5d3b?style=for-the-badge)](https://rdb-bd.github.io/donate/)
+[![Download for Windows ZIP](https://img.shields.io/badge/Download-Windows%20ZIP-0b5d3b?style=for-the-badge)](https://github.com/rdb-bd/rdb-search/releases/latest/download/RDB-Search-Windows.zip)
+[![Download Android APK](https://img.shields.io/badge/Download-Android%20APK-0b5d3b?style=for-the-badge)](https://github.com/rdb-bd/rdb-search/releases/latest/download/RDB-Search-Android.apk)
+[![Donation](https://img.shields.io/badge/Donation-Support%20RDB.BD-a9822f?style=for-the-badge)](https://rdb-bd.github.io/donate/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge)](LICENSE)
 
 **Instant file search for Windows — no administrator permission, no install.**
@@ -9,9 +11,10 @@ RDB Search is a free, open-source file search tool by [RDB.BD](https://github.co
 
 ## Download and run
 
-1. Download this repository as a ZIP (green **Code** button) or clone it.
-2. Double-click `START-HERE-Double-Click.bat`.
-3. The app builds itself in a few seconds with the C# compiler already inside Windows, then opens. From then on, just run `RDBSearch.exe`.
+**One click:** use the big download buttons at the top of this page.
+
+- **Windows:** download `RDB-Search-Windows.zip`, unzip it anywhere, double-click `START-HERE-Double-Click.bat`. The app builds itself in a few seconds with the C# compiler already inside Windows, then opens. From then on, just run `RDBSearch.exe`.
+- **Android:** download `RDB-Search-Android.apk` and install it. If Android asks, allow installing from your browser or files app. The APK is built automatically from the open source in the `android/` folder by GitHub Actions.
 
 No admin permission. No install. Nothing is downloaded. Windows 10 or 11.
 
